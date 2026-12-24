@@ -11,7 +11,7 @@ const RED = '#f0263f';
 const COLORS = {
   U: [244, 238, 230], D: [250, 204, 32], R: [214, 24, 48], L: [255, 116, 28], F: [22, 160, 92], B: [30, 92, 214],
 };
-// The line in src/impossible.blood that makes the claim.
+// The rule in src/impossible.blood that the search breaks.
 const CLAIM = 'if c == goal { broken.push(solved()) }';
 const LIGHT = [0.36, 0.8, 0.48];
 
@@ -258,12 +258,12 @@ function drawWords(ctx, width, height, time, at, run, unit, reach) {
   const headline = (text, from, to, color = BONE) => write(text, left, 128 * unit, 74, color, during(from, to));
   const bottom = height - 70 * unit;
 
-  headline(run.turns.length === 11 ? '11 turns from solved.' : 'Scrambled.', 0.1, at.claim);
-  headline('Claim: this has no solution.', at.claim, at.search);
-  headline(run.turns.length === 11 ? 'Checking every position.' : 'Checking, turn by turn.', at.search, at.refuted);
-  headline('Counterexample found.', at.refuted, at.replay, RED);
-  headline('The counterexample solves it.', at.replay, at.done);
-  headline(`Solved in ${run.turns.length} turn${run.turns.length === 1 ? '' : 's'}.`, at.done, Infinity);
+  const count = `${run.turns.length} turn${run.turns.length === 1 ? '' : 's'}`;
+  headline('Scrambled', at.scramble, at.search);
+  headline('Searching', at.search, at.refuted);
+  headline(`Found: ${count}`, at.refuted, at.replay, RED);
+  headline('Solving', at.replay, at.done);
+  headline(`Solved in ${count}`, at.done, Infinity);
 
   const typed = CLAIM.slice(0, Math.max(0, Math.floor((time - at.claim - 0.3) * 30)));
   write(typed, left, bottom, 40, BONE, during(at.claim, at.search), 'JetBrains Mono');
