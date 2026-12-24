@@ -1,0 +1,39 @@
+@font-face { font-family: Anton; src: url(fonts/anton-latin-400-normal.woff2); }
+@font-face { font-family: 'JetBrains Mono'; src: url(fonts/jetbrains-mono-latin-400-normal.woff2); }
+
+* { box-sizing: border-box; margin: 0; }
+body {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: #090405;
+  color: #f4e9e4;
+  font: 15px/1.4 'JetBrains Mono', monospace;
+}
+canvas { width: 100%; height: 100%; display: block; }
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 12px;
+  padding: 14px 16px max(16px, env(safe-area-inset-bottom));
+}
+.turns { display: flex; gap: 4px; }
+button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #5a2a31;
+  border-radius: 6px;
+  background: #1a0a0d;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: #f0263f; }
+button:disabled { opacity: 0.45; cursor: default; }
+#claim:not(:disabled) { background: #b3142b; border-color: #b3142b; }
+:focus-visible { outline: 2px solid #f4e9e4; outline-offset: 2px; }
+p { flex-basis: 100%; text-align: center; color: #b39b98; }
+a { color: #b39b98; }

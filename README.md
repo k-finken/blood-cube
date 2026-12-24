@@ -2,6 +2,8 @@
 
 I told [Blood](https://blood-lang.org) that a scrambled 2×2 cube can never be solved. Its model checker proved me wrong, and the proof is the solution.
 
+**[Scramble one yourself](https://k-finken.github.io/blood-cube/)**. The checker runs in your browser.
+
 [![The search spreading out one turn at a time](demo/preview.png)](demo/blood-cube.mp4)
 
 There is no solver in this repo. [`src/cube.blood`](src/cube.blood) says how a cube turns, and [`src/impossible.blood`](src/impossible.blood) makes the claim:
@@ -32,9 +34,9 @@ blood test
 
 The search uses about 1.3 GB of memory.
 
-## The video
+## The page and the video
 
-The same Blood code, compiled to a 43 KB WebAssembly file, solves the cube and computes every position in the video. JavaScript draws the frames. Each ring is one more turn from the scramble, and each dot stands for about 12 positions. The rings are drawn after the search finishes, so their speed isn't the search speed.
+The same Blood code, compiled to a 43 KB WebAssembly file, solves the cube and computes every position shown. JavaScript draws the frames. Each ring is one more turn from the scramble, and each dot stands for about 12 positions. The rings are drawn after the search finishes, so their speed isn't the search speed.
 
 ```sh
 npm install

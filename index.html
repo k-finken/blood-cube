@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tell Blood it can’t be solved</title>
+<meta name="description" content="Scramble a 2×2 cube, claim it can’t be solved, and watch Blood’s model checker prove you wrong.">
+<meta property="og:title" content="Tell Blood it can’t be solved">
+<meta property="og:description" content="Scramble a 2×2 cube, claim it can’t be solved, and watch Blood’s model checker prove you wrong.">
+<meta property="og:image" content="https://k-finken.github.io/blood-cube/demo/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="demo/style.css">
+<script type="module" src="demo/main.js"></script>
+</head>
+<body>
+<canvas id="cube" role="img" aria-label="A 2×2 cube being scrambled, searched and solved"></canvas>
+<footer>
+  <div class="turns" role="group" aria-label="Turn the cube">
+    <button data-turn="U1">U</button><button data-turn="U3">U’</button>
+    <button data-turn="R1">R</button><button data-turn="R3">R’</button>
+    <button data-turn="F1">F</button><button data-turn="F3">F’</button>
+  </div>
+  <button id="shuffle">Scramble it for me</button>
+  <button id="claim" disabled>Say it can’t be solved</button>
+  <p id="status" role="status">Turn the cube yourself, or let it scramble.</p>
+  <a href="https://github.com/k-finken/blood-cube">Source</a>
+</footer>
+</body>
+</html>
