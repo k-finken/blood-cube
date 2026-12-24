@@ -1,8 +1,8 @@
 # blood-cube
 
-I told [Blood](https://blood-lang.org) that a scrambled 2×2 cube can never be solved. Its model checker proved me wrong, and the proof is the solution.
+A 2×2 cube solved by a model checker, written in [Blood](https://blood-lang.org). The model claims that a scrambled cube can never be solved. The checker finds the shortest counterexample, which is the shortest solution.
 
-**[Scramble one yourself](https://k-finken.github.io/blood-cube/)**. The checker runs in your browser.
+**[Try it](https://k-finken.github.io/blood-cube/)**. The checker runs in your browser.
 
 [![The search spreading out one turn at a time](demo/preview.png)](demo/blood-cube.mp4)
 

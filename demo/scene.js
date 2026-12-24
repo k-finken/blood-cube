@@ -258,12 +258,12 @@ function drawWords(ctx, width, height, time, at, run, unit, reach) {
   const headline = (text, from, to, color = BONE) => write(text, left, 128 * unit, 74, color, during(from, to));
   const bottom = height - 70 * unit;
 
-  headline(run.turns.length === 11 ? 'As scrambled as a 2×2 gets.' : 'A scrambled 2×2.', 0.1, at.claim);
-  headline('I told Blood it can’t be solved.', at.claim, at.search);
-  headline(run.turns.length === 11 ? 'So it checked every position.' : 'So it checked, turn by turn.', at.search, at.refuted);
-  headline('Refuted.', at.refuted, at.replay, RED);
-  headline('Its proof is the solution.', at.replay, at.done);
-  headline(`Solved in ${run.turns.length}. No solver written.`, at.done, Infinity);
+  headline(run.turns.length === 11 ? '11 turns from solved.' : 'Scrambled.', 0.1, at.claim);
+  headline('Claim: this has no solution.', at.claim, at.search);
+  headline(run.turns.length === 11 ? 'Checking every position.' : 'Checking, turn by turn.', at.search, at.refuted);
+  headline('Counterexample found.', at.refuted, at.replay, RED);
+  headline('The counterexample solves it.', at.replay, at.done);
+  headline(`Solved in ${run.turns.length} turn${run.turns.length === 1 ? '' : 's'}.`, at.done, Infinity);
 
   const typed = CLAIM.slice(0, Math.max(0, Math.floor((time - at.claim - 0.3) * 30)));
   write(typed, left, bottom, 40, BONE, during(at.claim, at.search), 'JetBrains Mono');

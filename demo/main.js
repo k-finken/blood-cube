@@ -55,13 +55,13 @@ function compose(scramble) {
 function claim() {
   claimButton.disabled = true;
   mode = 'checking';
-  status.textContent = 'Blood is checking your claim in this tab…';
+  status.textContent = 'Searching…';
   worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
   worker.onmessage = ({ data }) => {
     worker.terminate();
     run = { ...run, ...solved(run.scramble, data) };
     mode = 'playing';
-    status.textContent = `Refuted in ${duration(data.seconds)}: ${data.turns.length} turns, ${data.positions.toLocaleString('en-US')} positions reached.`;
+    status.textContent = `${data.positions.toLocaleString('en-US')} positions reached in ${duration(data.seconds)}.`;
   };
   worker.onerror = () => {
     worker.terminate();
@@ -86,7 +86,7 @@ function shuffle() {
 for (const button of document.querySelectorAll('[data-turn]')) {
   button.onclick = () => {
     compose([...(mode === 'composing' ? run.scramble : []), parse(button.dataset.turn)]);
-    status.textContent = 'Keep turning, then make your claim.';
+    status.textContent = 'Keep turning, or solve it.';
   };
 }
 document.querySelector('#shuffle').onclick = shuffle;

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tell Blood it can’t be solved</title>
-<meta name="description" content="Scramble a 2×2 cube, claim it can’t be solved, and watch Blood’s model checker prove you wrong.">
-<meta property="og:title" content="Tell Blood it can’t be solved">
-<meta property="og:description" content="Scramble a 2×2 cube, claim it can’t be solved, and watch Blood’s model checker prove you wrong.">
+<title>2×2 cube, solved by a model checker</title>
+<meta name="description" content="Scramble a 2×2 cube and watch a model checker written in Blood find the shortest solution.">
+<meta property="og:title" content="2×2 cube, solved by a model checker">
+<meta property="og:description" content="Scramble a 2×2 cube and watch a model checker written in Blood find the shortest solution.">
 <meta property="og:image" content="https://k-finken.github.io/blood-cube/demo/preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="demo/style.css">
@@ -20,9 +20,9 @@
     <button data-turn="R1">R</button><button data-turn="R3">R’</button>
     <button data-turn="F1">F</button><button data-turn="F3">F’</button>
   </div>
-  <button id="shuffle">Scramble it for me</button>
-  <button id="claim" disabled>Say it can’t be solved</button>
-  <p id="status" role="status">Turn the cube yourself, or let it scramble.</p>
+  <button id="shuffle">Random scramble</button>
+  <button id="claim" disabled>Solve</button>
+  <p id="status" role="status">Turn the cube, or start from a random scramble.</p>
   <a href="https://github.com/k-finken/blood-cube">Source</a>
 </footer>
 </body>
