@@ -1,0 +1,43 @@
+namespace cube
+
+/// The claim: starting from `start`, no sequence of turns ever reaches `goal`.
+/// There is no solver here. If the claim is false, the model checker's
+/// counterexample is the shortest solution.
+@derive(Copy)
+pub struct Impossible { pub start: Cube, pub goal: Option<Cube> }
+
+impl verify.Named<Turn> for Impossible {
+    fn action_name(_m: Self, t: Turn) -> str { t.name() }
+}
+
+impl verify.Model<Cube, Turn> for Impossible {
+    fn init(m: Self, mut out: Vec<Cube>) { out.push(m.start) }
+
+    fn actions(_m: Self, _c: Cube, mut out: Vec<Turn>) {
+        for face in [Face.U, Face.R, Face.F] {
+            for quarters in [1u8, 2, 3] { out.push(Turn { face, quarters }) }
+        }
+    }
+
+    fn step(_m: Self, c: Cube, t: Turn) -> Option<Cube> { .Some(c.turn(t)) }
+
+    fn check(m: Self, c: Cube, mut broken: Vec<verify.FailureId>) {
+        let .Some(goal) = m.goal else { return }
+        if c == goal { broken.push(solved()) }
+    }
+}
+
+priv fn solved() -> verify.FailureId { verify.FailureId.invariant("cube", .Custom("solved")) }
+
+pub struct Refuted { pub turns: Vec<Turn>, pub positions: u64 }
+
+/// Claim that `start` can never become `goal`, and return the proof that it can.
+pub fn refute(start: Cube, goal: Cube) -> Option<Refuted> {
+    let claim = verify.spec<Impossible, Cube, Turn>(Impossible { start, goal: .Some(goal) })
+    let report = claim.try_explore(.{ name: "impossible" })
+    let positions = report.space.states_len()
+    match report.verdict {
+        .Violated { witness: .Trace { steps, .. }, .. } => .Some(Refuted { turns: steps.clone(), positions }),
+        _ => .None,
+    }
+}

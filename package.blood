@@ -1,0 +1,7 @@
+Package {
+    name: "cube"
+    entry: "cube.main"
+    toolchain: "0.0.22"
+    deps: [Dep { name: "verify", source: .Blood }]
+    ffi: Ffi { symbols: ["cube_*"] }
+}

@@ -1,0 +1,26 @@
+namespace cube
+
+priv fn face_of(n: u32) -> Face { if n == 0 { .U } else if n == 1 { .R } else { .F } }
+
+@export("cube_solved")
+pub fn web_solved() -> u64 { SOLVED.bits }
+
+@export("cube_turn")
+pub fn web_turn(bits: u64, face: u32, quarters: u32) -> u64 {
+    Cube { bits }.turn(Turn { face: face_of(face), quarters: (quarters % 4).to_u8() }).bits
+}
+
+/// Writes how many positions were reached, then each turn as `face * 4 + quarters`.
+/// Returns the number of turns.
+@export("cube_refute")
+pub fn web_refute(bits: u64, mut out: [u32]) -> u32 {
+    let .Some(found) = refute(Cube { bits }, SOLVED) else { return 0 }
+    if out.len() <= found.turns.len() { return 0 }
+    out[0] = found.positions.to_u32()
+    for i in 0..found.turns.len() {
+        let t = found.turns[i]
+        let face: u32 = match t.face { .U => 0, .R => 1, .F => 2 }
+        out[i + 1] = face * 4 + t.quarters.to_u32()
+    }
+    found.turns.len().to_u32()
+}

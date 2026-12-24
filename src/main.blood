@@ -1,0 +1,32 @@
+namespace cube
+
+priv fn spell(turns: Vec<Turn>) -> str {
+    let out = ""
+    for t in turns {
+        if out.len() > 0 { out.push(" ") }
+        out.push(t.name())
+    }
+    out
+}
+
+/// The scramble that a solution undoes: every turn inverted, in reverse order.
+priv fn undo(turns: Vec<Turn>) -> Vec<Turn> {
+    let out = [Turn { face: t.face, quarters: 4 - t.quarters } for t in turns]
+    out.reverse()
+    out
+}
+
+pub fn main() fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let all = verify.spec<Impossible, Cube, Turn>(Impossible { start: SOLVED, goal: .None })
+            .try_explore(.{ name: "every position" })
+        let positions = all.space.states_len()
+        // The search is breadth first, so the last position it found is as far from solved as any.
+        let .Some(hardest) = all.space.get_cloned(positions - 1) else { return }
+        let .Some(proof) = refute(hardest, SOLVED) else { return }
+        std.sys.Stdio.write_out("positions: $positions, none more than ${proof.turns.len()} turns from solved\n")?
+        std.sys.Stdio.write_out("scramble:  ${spell(undo(proof.turns))}\n")?
+        std.sys.Stdio.write_out("claim:     this cube can never be solved\n")?
+        std.sys.Stdio.write_out("refuted:   ${spell(proof.turns)}\n")?
+    }
+}

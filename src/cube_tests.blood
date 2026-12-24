@@ -1,0 +1,35 @@
+namespace cube
+
+priv fn after(turns: [Turn]) -> Cube {
+    let c = SOLVED
+    for t in turns { c = c.turn(t) }
+    c
+}
+
+test "four quarter turns of any face change nothing" {
+    for face in [Face.U, Face.R, Face.F] {
+        assert SOLVED.turn(Turn { face, quarters: 1 }) != SOLVED
+        assert SOLVED.turn(Turn { face, quarters: 2 }).turn(Turn { face, quarters: 2 }) == SOLVED
+        assert SOLVED.turn(Turn { face, quarters: 1 }).turn(Turn { face, quarters: 3 }) == SOLVED
+    }
+}
+
+test "R U R' U' six times is solved again, and no sooner" {
+    let c = SOLVED
+    for i in 0..6u64 {
+        for t in [
+            Turn { face: .R, quarters: 1 }, Turn { face: .U, quarters: 1 },
+            Turn { face: .R, quarters: 3 }, Turn { face: .U, quarters: 3 },
+        ] { c = c.turn(t) }
+        assert (c == SOLVED) == (i == 5)
+    }
+}
+
+test "the counterexample to a short scramble solves it" {
+    let start = after([Turn { face: .R, quarters: 1 }, Turn { face: .U, quarters: 2 }, Turn { face: .F, quarters: 3 }])
+    let .Some(found) = refute(start, SOLVED) else { assert false; return }
+    assert found.turns.len() == 3
+    let c = start
+    for t in found.turns { c = c.turn(t) }
+    assert c == SOLVED
+}

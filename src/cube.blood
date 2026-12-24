@@ -1,0 +1,55 @@
+namespace cube
+
+/// A 2x2 cube is eight corner pieces. Byte `i` holds the piece sitting in slot `i`:
+/// the piece number times four, plus its twist (0, 1 or 2).
+///
+/// Slots: 0 URF, 1 UFL, 2 ULB, 3 UBR, 4 DFR, 5 DLF, 6 DBL, 7 DRB.
+/// Only U, R and F turn, so slot 6 never moves. That loses nothing: turning the
+/// opposite face of a 2x2 is the same as turning this one and rotating the cube.
+@derive(Copy, Eq, Hash)
+pub struct Cube { pub bits: u64 }
+
+@derive(Copy, Eq, Hash)
+pub enum Face { U, R, F }
+
+/// `quarters` is 1 for clockwise, 2 for a half turn, 3 for counterclockwise.
+@derive(Copy, Eq, Hash)
+pub struct Turn { pub face: Face, pub quarters: u8 }
+
+pub const SOLVED: Cube = Cube { bits: 0x1c1814100c080400 }
+
+@derive(Copy)
+priv struct Cycle { from: [u8; 8], twist: [u8; 8] }
+
+priv fn cycle(face: Face) -> Cycle {
+    match face {
+        .U => Cycle { from: [3, 0, 1, 2, 4, 5, 6, 7], twist: [0, 0, 0, 0, 0, 0, 0, 0] },
+        .R => Cycle { from: [4, 1, 2, 0, 7, 5, 6, 3], twist: [2, 0, 0, 1, 1, 0, 0, 2] },
+        .F => Cycle { from: [1, 5, 2, 3, 0, 4, 6, 7], twist: [1, 2, 0, 0, 2, 1, 0, 0] },
+    }
+}
+
+priv fn quarter(c: Cube, face: Face) -> Cube {
+    let m = cycle(face)
+    let bits: u64 = 0
+    for i in 0..8u64 {
+        let corner = (c.bits >> (m.from[i].to_u64() * 8)) & 0xff
+        let twist = ((corner & 3) + m.twist[i].to_u64()) % 3
+        bits = bits | (((corner & 0xfc) | twist) << (i * 8))
+    }
+    Cube { bits }
+}
+
+pub fn Cube.turn(c: Cube, t: Turn) -> Cube {
+    let out = c
+    for _ in 0..t.quarters { out = quarter(out, t.face) }
+    out
+}
+
+pub fn Turn.name(t: Turn) -> str {
+    match t.face {
+        .U => if t.quarters == 1 { "U" } else if t.quarters == 2 { "U2" } else { "U'" },
+        .R => if t.quarters == 1 { "R" } else if t.quarters == 2 { "R2" } else { "R'" },
+        .F => if t.quarters == 1 { "F" } else if t.quarters == 2 { "F2" } else { "F'" },
+    }
+}

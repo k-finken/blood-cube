@@ -1,0 +1,15 @@
+{
+  "name": "blood-cube",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "wasm": "sh demo/wasm.sh",
+    "test": "node --test demo/*.test.js",
+    "video": "node demo/video.js"
+  },
+  "devDependencies": {
+    "@fontsource/anton": "5.2.7",
+    "@fontsource/jetbrains-mono": "5.2.8",
+    "@napi-rs/canvas": "0.1.80"
+  }
+}
